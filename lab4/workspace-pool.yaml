@@ -1,0 +1,56 @@
+# 1. 申请一块 1GB 的网络硬盘（持久化卷）
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: shared-workspace-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+# 2. 带挂载卷的温池
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: warm-pool-workers
+spec:
+  replicas: 3 # 为了看清故障转移，这次我们只开 3 个
+  selector:
+    matchLabels:
+      app: agent-worker
+      pool: warm
+  template:
+    metadata:
+      labels:
+        app: agent-worker
+        pool: warm
+    spec:
+      containers:
+      - name: worker
+        image: agent-worker:v2
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: workspace-volume
+          mountPath: /workspace # 挂载到容器内部的代码目标路径
+      volumes:
+      - name: workspace-volume
+        persistentVolumeClaim:
+          claimName: shared-workspace-pvc # 绑定上面申请的硬盘
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: warm-pool-svc
+spec:
+  clusterIP: None 
+  selector:
+    app: agent-worker
+    pool: warm
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80

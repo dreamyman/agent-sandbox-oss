@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-monolith
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent
+  template:
+    metadata:
+      labels:
+        app: agent
+    spec:
+      containers:
+      - name: agent-api
+        image: agent-api:v1
+        imagePullPolicy: IfNotPresent # 确保使用本地加载的镜像
+        ports:
+        - containerPort: 8000
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+          limits:
+            memory: "128Mi" # 【核心约束】内存超过 128MB 就会被 K8s 杀掉
+            cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-monolith-svc
+spec:
+  selector:
+    app: agent
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000

@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: warm-pool-workers
+spec:
+  replicas: 5  # 【关键】预热 5 个 Pod
+  selector:
+    matchLabels:
+      app: agent-worker
+      pool: warm
+  template:
+    metadata:
+      labels:
+        app: agent-worker
+        pool: warm
+    spec:
+      containers:
+      - name: worker
+        image: agent-worker:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+---
+# 创建一个无头服务 (Headless Service)
+# 这样不仅能打通网络，还可以通过 DNS 获取所有 Pod 的 IP
+apiVersion: v1
+kind: Service
+metadata:
+  name: warm-pool-svc
+spec:
+  clusterIP: None 
+  selector:
+    app: agent-worker
+    pool: warm
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
