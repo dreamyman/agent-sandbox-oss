@@ -61,15 +61,17 @@ graph TD
 
 This repository contains the exact code from our 7-stage architectural evolution. We encourage you to run them locally to truly understand the distributed system trade-offs.
 
-| **Lab**   | **Directory** | **Focus Area**        | **Key Takeaway**                                     |
-| --------- | ------------- | --------------------- | ---------------------------------------------------- |
-| **Lab 1** | `/lab1`       | The Monolith Illusion | Shared memory = Noisy neighbor crashes (OOM).        |
-| **Lab 2** | `/lab2`       | On-Demand Creation    | KubeAPI in the data plane = 40s cold starts.         |
-| **Lab 3** | `/lab3`       | Warm Pool Magic       | Pre-provisioning drops TTI to 86ms.                  |
-| **Lab 4** | `/lab4`       | Workspace Decoupling  | PVC checkpoints enable seamless recovery.            |
-| **Lab 5** | `/lab5`       | The Scheduler         | Redis queue prevents 503s during traffic spikes.     |
-| **Lab 6** | *(Theory)*    | Hard Isolation        | Why Docker is unsafe & the need for MicroVMs (Kata). |
-| **Lab 7** | `/lab7`       | Chaos Engineering     | Testing MTTD/MTTR by killing pods & schedulers.      |
+Each lab has a write-up explaining what broke, what the numbers were and why the next step looked the way it did. The whole series, plus the project overview, is at **[pierceliu.top](https://www.pierceliu.top/en/projects/agent-sandbox-oss)**.
+
+| **Lab**   | **Directory** | **Focus Area**        | **Key Takeaway**                                     | **Write-up** |
+| --------- | ------------- | --------------------- | ---------------------------------------------------- | ---------- |
+| **Lab 1** | `/lab1`       | The Monolith Illusion | Shared memory = Noisy neighbor crashes (OOM).        | [read](https://www.pierceliu.top/en/blog/agent-sandbox-monolith-illusion) |
+| **Lab 2** | `/lab2`       | On-Demand Creation    | KubeAPI in the data plane = 40s cold starts.         | [read](https://www.pierceliu.top/en/blog/agent-sandbox-kubeapi-bottleneck) |
+| **Lab 3** | `/lab3`       | Warm Pool Magic       | Pre-provisioning drops TTI to 86ms.                  | [read](https://www.pierceliu.top/en/blog/agent-sandbox-warm-pool-tradeoff) |
+| **Lab 4** | `/lab4`       | Workspace Decoupling  | PVC checkpoints enable seamless recovery.            | [read](https://www.pierceliu.top/en/blog/agent-sandbox-pods-die-context-lives) |
+| **Lab 5** | `/lab5`       | The Scheduler         | Redis queue prevents 503s during traffic spikes.     | [read](https://www.pierceliu.top/en/blog/agent-sandbox-push-to-pull) |
+| **Lab 6** | *(Theory)*    | Hard Isolation        | Why Docker is unsafe & the need for MicroVMs (Kata). | [read](https://www.pierceliu.top/en/blog/agent-sandbox-what-is-still-missing) |
+| **Lab 7** | `/lab7`       | Chaos Engineering     | Testing MTTD/MTTR by killing pods & schedulers.      | [read](https://www.pierceliu.top/en/blog/agent-sandbox-what-is-still-missing) |
 
 ## 💻 Quick Start (Local Sandbox)
 
